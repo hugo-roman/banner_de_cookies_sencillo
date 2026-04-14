@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banner de Cookies</title>
+    <style>
+        #cookie-banner {
+            box-sizing: border-box;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #cookie-banner button {
+            background: #f39c12;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Ejemplo de Banner de Cookies Básico</h1>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Recusandae explicabo, corporis sunt ratione, consequuntur aliquam expedita dolore, dolorum asperiores in blanditiis reprehenderit adipisci necessitatibus est consectetur. Nisi iusto id similique!</p>
+
+    <div id="cookie-banner">
+        <span>Las cookies de este sitio web se usan para personalizar el contenido y los anuncios, ofrecer funciones de redes sociales y analizar el tráfico. Además, compartimos información sobre el uso que haga del sitio web con nuestros partners de redes sociales, publicidad y análisis web, quienes pueden combinarla con otra información que les haya proporcionado o que hayan recopilado a partir del uso que haya hecho de sus servicios.</span>
+        <button onclick="aceptarCookies()">Aceptar y Continuar</button>
+        <button onclick="cancelarCookies()">Suscribirse y Cancelar</button>
+      
+    </div>
+
+    <script>
+        function aceptarCookies() {
+            document.getElementById("cookie-banner").style.display = "none";
+            localStorage.setItem("cookies-aceptadas", "true");
+        }
+        function cancelarCookies() {
+            alert("Para suscribirse, envíe un correo a: suscripciones@ejemplo.com");
+        }
+
+        window.onload = function() {
+            if (localStorage.getItem("cookies-aceptadas")) {
+                document.getElementById("cookie-banner").style.display = "none";
+            }
+        };
+    </script>
+</body>
+</html>
